@@ -8,3 +8,8 @@ conda_forge_output_validation: true
 provider:
   osx_arm64: azure
   linux_aarch64: default
+  win_64: github_actions
+build_platform:
+  osx_arm64: osx_arm64
+  linux_aarch64: linux_aarch64
+  win_64: win_64
