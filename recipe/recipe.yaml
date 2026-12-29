@@ -15,20 +15,26 @@ source:
 
 build:
   number: 1
-  skip: win
-  script: build.sh
 
 requirements:
   build:
-    - ${{ compiler('cxx') }}
-    - ${{ compiler('fortran') }}
-    - ${{ stdlib('c') }}
+    - if: win
+      then:
+        - ${{ compiler('m2w64_cxx') }}
+        - ${{ compiler('m2w64_fortran') }}
+        - ${{ stdlib('m2w64_c') }}
+      else:
+        - ${{ compiler('cxx') }}
+        - ${{ compiler('fortran') }}
+        - ${{ stdlib('c') }}
     - make
+  
   host:
     - python
     - pip
     - setuptools >=77
     - wheel
+  
   run:
     - python
     - numpy >=1.22
