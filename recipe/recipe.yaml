@@ -15,14 +15,21 @@ source:
 
 build:
   number: 1
-  skip: win
-  script: build.sh
+  python:
+    entry_points:
+      - chianti-tools = chianti_tools.cli:main
 
 requirements:
   build:
-    - ${{ compiler('cxx') }}
-    - ${{ compiler('fortran') }}
-    - ${{ stdlib('c') }}
+    - if: win
+      then:
+        - ${{ compiler('m2w64_cxx') }}
+        - ${{ compiler('m2w64_fortran') }}
+        - ${{ stdlib('m2w64_c') }}
+      else:
+        - ${{ compiler('cxx') }}
+        - ${{ compiler('fortran') }}
+        - ${{ stdlib('c') }}
     - make
   host:
     - python
@@ -43,6 +50,7 @@ tests:
       pip_check: true
   - script:
       - python test_native.py ${{ version }}
+      - python -m chianti_tools.cli doctor --json
       - chianti-tools doctor --json
     files:
       recipe:
