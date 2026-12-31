@@ -2,8 +2,8 @@ schema_version: 1
 
 context:
   name: chianti-tools
-  version: "0.6.14"
-  sha256: "78ec2cab033b48ed961c884b5435a7134c8db76e5a032481ca02617795f0c20f"
+  version: "0.6.15"
+  sha256: "66b05f51e85023dd6ddf6262779116ac4e5ba69aec45fd9489aa09f405d898fb"
 
 package:
   name: ${{ name }}
